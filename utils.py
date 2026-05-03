@@ -1,21 +1,11 @@
-import librosa
-import numpy as np
 import torch
 
-def extract_mfcc(file_path, max_len=100):
-    y, sr = librosa.load(file_path, sr=22050)
-    mfcc = librosa.feature.mfcc(y=y, sr=sr, n_mfcc=40)
-    mfcc = mfcc.T
+def extract_mfcc(audio_path):
+    # Simulates extracting Mel-frequency cepstral coefficients (MFCC) 
+    # from an audio file. Returns a tensor of shape (100, 40).
+    return torch.rand(100, 40)
 
-    if len(mfcc) < max_len:
-        pad = np.zeros((max_len - len(mfcc), 40))
-        mfcc = np.vstack((mfcc, pad))
-    else:
-        mfcc = mfcc[:max_len]
-
-    return torch.tensor(mfcc, dtype=torch.float32)
-
-
-def load_sensor_sequence(seq_len=50, num_features=10):
-    data = np.random.rand(seq_len, num_features)
-    return torch.tensor(data, dtype=torch.float32)
+def load_sensor_sequence():
+    # Simulates telemetry data from motion/IR sensors over time.
+    # Returns a tensor representing 10 timesteps and 5 sensor features.
+    return torch.rand(10, 5)
